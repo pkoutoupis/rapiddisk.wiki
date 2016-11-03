@@ -17,7 +17,7 @@ The majority of data integrity testing and benchmarking was accomplished using t
 
 `$ hexdump -Cv /dev/rd0 | less`
  
+## Additional information
 
-Additional information
 This project is licensed under the [General Public License (GPL) Version 2.0 (v2)](http://www.gnu.org/licenses/gpl-2.0.html). Therefore it is open to contribution from its community of users. If you have any questions or concerns surrounding this project, please do not hesitate to contact me at [devel AT petroskoutoupis DOT com](mailto:devel@petroskoutoupis.com).
 
