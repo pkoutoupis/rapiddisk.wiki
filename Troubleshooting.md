@@ -15,10 +15,10 @@ If this occurs, you may need to manually rerun the following command (modify whe
 
 If you are still experiencing issues, you can automate this during boot up, that is, to check if the module has been built/installed after a recent kernel update. Just append to /etc/rc.local (and before an “exit 0”, if it exists):
 
-`ls -R /lib/modules/$(uname -r)/|grep -q rapiddisk`
-`if [ $? -ne 0 ]; then`
-    `dkms build -m rapiddisk -v `ls /usr/src|grep rapiddisk|cut -d"-" -f2``
-    `dkms install -m rapiddisk -v `ls /usr/src|grep rapiddisk|cut -d"-" -f2``
-    `modprobe rapiddisk`
-    `modprobe rapiddisk-cache`
-`fi`
+    ls -R /lib/modules/$(uname -r)/|grep -q rapiddisk
+    if [ $? -ne 0 ]; then
+        dkms build -m rapiddisk -v `ls /usr/src|grep rapiddisk|cut -d"-" -f2`
+        dkms install -m rapiddisk -v `ls /usr/src|grep rapiddisk|cut -d"-" -f2`
+        modprobe rapiddisk
+        modprobe rapiddisk-cache
+    fi
