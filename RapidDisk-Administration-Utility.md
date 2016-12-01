@@ -151,6 +151,32 @@ To list all attached RapidDisk volumes:
 
 `$ sudo rapiddisk --list`
 
+To list all volumes in JSON format:
+
+    $ rapiddisk --list-json|sed '1,3d'| jq .
+    {
+      "volumes": [
+        {
+          "rapidDisk": "rd0",
+          "size": 67108864
+        },
+        {
+          "rapidDisk": "rd1",
+          "size": 134217728
+        },
+        {
+          "rapidDisk": "rd2",
+          "size": 33554432
+        },
+        {
+          "mode": "write-through",
+          "rapidDisk-Cache": "rc-wt_sdb",
+          "source": "sdb",
+          "cache": "rd1"
+        }
+      ]
+    }
+
 To attach a new RapidDisk volume (128 MB in example – Note – All newly attached volumes will appear in the /dev directory path (e.g. /dev/rd0)):
 
 `$ sudo rapiddisk --attach 128`
