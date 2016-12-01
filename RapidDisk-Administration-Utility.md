@@ -36,7 +36,11 @@ The RapidDisk user administration utility simplifies the management of the Rapid
                   Dynamically detach RapidDisk devices.
     
            --list List all attached RapidDisk devices.
-    
+
+           --list-json
+                  List all attached RapidDisk devices  in  JSON  format  (only  if
+                  enabled during compilation).
+
            --short-list
                   List all attached RapidDisk devices in script friendly format.
     
@@ -96,6 +100,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
     
      EXAMPLES
            rapiddisk --list
+
+           rapiddisk --list-json
     
            rapiddisk --attach 64
     
