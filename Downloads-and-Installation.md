@@ -13,7 +13,7 @@ To build RapidDisk without encryption support:
 
 `$ make nocrypt`
 
-_NOTE – To build the rapiddisk management utility, you will need to have the zlib & cryptsetup-luks libraries and zlib & cryptsetup-luks development files installed on your host system. PHP 5.4 or later is required to take advantage of the RESTful API support._
+_NOTE – To build the rapiddisk management utility, you will need to have the zlib, libcryptsetup and libjansson development library files installed on your host system._
 
 _NOTE – To build the kernel module, you are required to having either the full kernel source or the kernel headers installed for your current kernel revision._
 
