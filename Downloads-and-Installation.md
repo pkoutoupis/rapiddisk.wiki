@@ -35,13 +35,13 @@ Uninstall: `$ sudo make tools-uninstall`
 
 If running Red Hat / CentOS 6.x you can install the prebuilt RPM with the following commands which includes adding a new YUM repository for RapidDisk, DKMS and newer PHP RPMs.
 
-    # echo -ne "[rapiddiskrepo]\nname=RapidDisk Repository\nbaseurl=http://downloads.rapiddisk.org/pub/releases/4/el6\nenabled=1\ngpgcheck=0" > /etc/yum.repos.d/rapiddisk.repo
+    # echo -ne "[rapiddiskrepo]\nname=RapidDisk Repository\nbaseurl=http://downloads.rapiddisk.org/pub/releases/5/el6\nenabled=1\ngpgcheck=0" > /etc/yum.repos.d/rapiddisk.repo
     # /usr/bin/yum clean dbcache
     # yum install rapiddisk
 
 If running Red Hat / CentOS 7.x you can install the prebuilt RPM with the following commands which includes adding a new YUM repository for RapidDisk and DKMS.
 
-    # echo -ne "[rapiddiskrepo]\nname=RapidDisk Repository\nbaseurl=http://downloads.rapiddisk.org/pub/releases/4/el7\nenabled=1\ngpgcheck=0" > /etc/yum.repos.d/rapiddisk.repo
+    # echo -ne "[rapiddiskrepo]\nname=RapidDisk Repository\nbaseurl=http://downloads.rapiddisk.org/pub/releases/5/el7\nenabled=1\ngpgcheck=0" > /etc/yum.repos.d/rapiddisk.repo
     # /usr/bin/yum clean dbcache && /usr/bin/yum clean metadata
     # /usr/bin/yum install rapiddisk
 
@@ -61,14 +61,8 @@ If running Ubuntu LTS 16.04 you can install the prebuilt DEB with the following 
 
 ## openSUSE
 
-If running openSUSE 13 you can install the prebuilt RPM with the following commands which includes adding a new ZYpp repository for RapidDisk and DKMS.
-
-    # /usr/bin/zypper ar -G http://downloads.rapiddisk.org/pub/releases/4/opensuse13/ rapiddisk
-    # /usr/bin/zypper refresh
-    # /usr/bin/zypper install rapiddisk
-
 If running openSUSE Leap 42.1 you can install the prebuilt RPM with the following commands which includes adding a new ZYpp repository for RapidDisk and DKMS.
 
-    # /usr/bin/zypper ar -G http://downloads.rapiddisk.org/pub/releases/4/opensuse42/ rapiddisk
+    # /usr/bin/zypper ar -G http://downloads.rapiddisk.org/pub/releases/5/opensuse42/ rapiddisk
     # /usr/bin/zypper refresh
     # /usr/bin/zypper install rapiddisk
