@@ -49,13 +49,13 @@ If running Red Hat / CentOS 7.x you can install the prebuilt RPM with the follow
 
 If running Ubuntu LTS 14.04 you can install the prebuilt DEB with the following commands which includes adding a new APT repository.
 
-    # echo -ne "deb [arch=amd64] http://downloads.rapiddisk.org/pub/releases/4/ubuntu1404/ stable main" >> /etc/apt/sources.list
+    # echo -ne "deb [arch=amd64] http://downloads.rapiddisk.org/pub/releases/5/ubuntu1404/ stable main" >> /etc/apt/sources.list
     # /usr/bin/aptitude update
     # /usr/bin/aptitude install rapiddisk
 
 If running Ubuntu LTS 16.04 you can install the prebuilt DEB with the following commands which includes adding a new APT repository.
 
-    # echo -ne "deb [arch=amd64 trusted=yes] http://downloads.rapiddisk.org/pub/releases/4/ubuntu1604/ stable main" >> /etc/apt/sources.list
+    # echo -ne "deb [arch=amd64 trusted=yes] http://downloads.rapiddisk.org/pub/releases/5/ubuntu1604/ stable main" >> /etc/apt/sources.list
     # /usr/bin/aptitude update
     # /usr/bin/aptitude install rapiddisk
 
