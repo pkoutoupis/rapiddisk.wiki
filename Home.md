@@ -21,3 +21,25 @@ The majority of data integrity testing and benchmarking was accomplished using t
 
 This project is licensed under the [General Public License (GPL) Version 2.0 (v2)](http://www.gnu.org/licenses/gpl-2.0.html). Therefore it is open to contribution from its community of users. If you have any questions or concerns surrounding this project, please do not hesitate to contact me at [devel AT petroskoutoupis DOT com](mailto:devel@petroskoutoupis.com).
 
+## Contributors
+
+I wanted to extend a thank you to all those who have contributed to the RapidDisk project by submitting patches for various things or by helping test code fixes. The list is as follows:
+
+* James Plummer of Stratus Technologies
+* Gustaf Ullberg
+* Dmitry Trikoz of Stratus Technologies
+* Neo
+* Efstathiou Efstathios
+* Marcel Huber
+* Steven Rudolph
+* Oliver Rath
+* Scott McGillivray
+* Boian Berberov
+
+## In The Media
+
+* [Linux Journal: New Products (5/2016 Issue 265)] (http://downloads.rapiddisk.org/pub/documentation/pr/Linux-Journal-2016-05_RapidDisk.pdf)
+* [Linux.com: Introducing RapidDisk 3.0] (https://www.linux.com/blog/introducing-rapiddisk-30)
+* [Linux Journal: Advanced Hard Drive Caching Techniques (9/2013 Issue 233)](http://www.linuxjournal.com/content/advanced-hard-drive-caching-techniques)
+* [Wikipedia: List of RAM drive software] (https://en.wikipedia.org/wiki/List_of_RAM_drive_software#RapidDisk)
+* [Phoronix: RapidDisk, A New Linux RAM Disk Kernel Module] (http://www.phoronix.com/scan.php?page=news_item&px=OTc0Ng)
