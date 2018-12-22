@@ -30,6 +30,8 @@ Install: `$ sudo make tools-install`
 Uninstall: `$ sudo make tools-uninstall`
 
 # Installing from Prebuilt Packages
+
+_**Deprecated**_
  
 ## Red Hat Enterprise Linux / CentOS
 
