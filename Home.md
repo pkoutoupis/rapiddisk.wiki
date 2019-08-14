@@ -35,6 +35,7 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 * Oliver Rath
 * Scott McGillivray
 * Boian Berberov
+* Shub77
 
 ## In The Media
 
