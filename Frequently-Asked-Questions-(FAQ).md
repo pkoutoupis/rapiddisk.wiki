@@ -20,7 +20,7 @@ As much as you see fit to do the job. So long as you do not exceeds the system�
 
 In your /etc/lvm/lvm.conf file do a global search for “types =” and add the following line:
 
-`types = [ "rxd", 1 ]`
+`types = [ "rd", 1 ]`
 
 Then retry the pvcreate command. 
 
@@ -77,20 +77,20 @@ Remember, RapidDisk-Cache is a block level caching module. It will only work on 
 Next create the RapidDisk RAM drive of your desired size and then map it to the ZVOL:
 
     $ sudo rapiddisk --attach 1024
-    $ sudo rapiddisk --rxc-map rxd0 /dev/zvol/rpool/vol1
+    $ sudo rapiddisk --cache-map rd0 /dev/zvol/rpool/vol1
 
 You can also use the short /dev mapping of the same volume. In this case it would be /dev/zd0.
 
 Finally, all future writes to the volume will have to be through the new caching node name:
 
-    $ sudo mke2fs -F /dev/mapper/rxc_vol1
-    $ sudo mount /dev/mapper/rxc_vol1 /mnt/
+    $ sudo mke2fs -F /dev/mapper/rc_vol1
+    $ sudo mount /dev/mapper/rc_vol1 /mnt/
  
 
 ### When I use RapidDisk devices and I create ZPOOL with the ZFS on Linux project, why am I seeing an invalid ioctl 0x2285 in the kernel logs?
 
 This may be alarming at first but note that it does not affect functionality of ZFS over RapidDisk. During the creation of the ZPOOL, the ZFS utilities send an SG_IO ioctl() request (0x2285) to send a SCSI Inquiry command to the underlying devices. This is to determine the type of disk device. The message you will see in the logs will looks something like this:
 
-`Aug 23 13:49:22 unknown0800275CBC7A kernel: [12516.633704] rxd: 0x2285 invalid ioctl.`
+`Aug 23 13:49:22 unknown0800275CBC7A kernel: [12516.633704] rapiddisk: 0x2285 invalid ioctl.`
 
 Again, this is not a bug or a real issue. All operations will continue as expected. If you wish to further dive into the ZFS code to observe this call, it can be found in the cmd/zpool/zpool_vdev.c file and in the function check_sector_size_database().
