@@ -12,8 +12,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
            devices and RapidDisk-Cache mappings.
     
      SYNOPSIS
-           rapiddisk [ -h | -v ] function [ parameters: unit | size | src & dest  |
-           cache & source | mode ]
+           rapiddisk [ -h | -v ] function [ parameters: unit | size | cache & source  |
+           mode ]
     
      DESCRIPTION
            rapiddisk  is  a  RapidDisk module management tool. The tool allows the
@@ -50,13 +50,6 @@ The RapidDisk user administration utility simplifies the management of the Rapid
            --resize
                   Dynamically grow the size of an existing RapidDisk device.
     
-           --archive
-                  Using zlib, archive an RapidDisk device to a data file.
-    
-           --restore
-                  Using zlib, restore an RapidDisk device from  an  archived  data
-                  file.
-    
            --cache-map
                   Map  an  RapidDisk  device  as  a  caching node to another block
                   device.
@@ -68,29 +61,10 @@ The RapidDisk user administration utility simplifies the management of the Rapid
            --stat-cache
                   Obtain RapidDisk-Cache Mappings statistics.
     
-           --enable-crypt
-                  Initialize a storage volume for data encryption. Please store them in
-                  /etc/rapiddisk/key, otherwise it will default to the built DES key
-                  provided by the utility.
-    
-           --activate-crypt
-                  Activate an encryption volume. Please store them in /etc/rapiddisk/key,
-                  otherwise it will default to the built DES key provided by the utility.
-    
-           --deactivate-crypt
-                  Deactivate an encryption volume.
-    
        Parameters (if applicable)
            [size] Specify desired size of attaching RAM disk device in MBytes.
     
            [unit] Specify unit number of RAM disk device to detach.
-    
-           [src]  Source path for archive/restore options.
-    
-           [dest] Destination path for arcive/restore options.
-    
-           [cache]
-                  Specify RapidDisk node to use as caching volume.
     
            [source]
                   Specify block device to map cache to.
@@ -109,10 +83,6 @@ The RapidDisk user administration utility simplifies the management of the Rapid
     
            rapiddisk --resize rd2 128
     
-           rapiddisk --archive rd0 rd-052911.dat
-    
-           rapiddisk --restore rd-052911.dat rd0
-    
            rapiddisk --cache-map rd1 /dev/sdb
     
            rapiddisk --cache-map rd1 /dev/sdb wt
@@ -122,12 +92,6 @@ The RapidDisk user administration utility simplifies the management of the Rapid
            rapiddisk --stat-cache rc_sdb
     
            rapiddisk --flush rd2
-    
-           rapiddisk --enable-crypt /dev/rd0
-    
-           rapiddisk --activate-crypt /dev/rd0
-    
-           rapiddisk --deactivate-crypt /dev/mapper/crypt-rd0
     
      EXIT STATUS
            rapiddisk returns a zero exit status if no error occurs during operation. A
@@ -188,14 +152,6 @@ To detach an existing RapidDisk volume:
 To resize an existing RapidDisk volume:
 
 `$ sudo rapiddisk --resize rd0 256`
-
-To archive an existing RapidDisk volume (Note – It is advised to unmount the RapidDisk volume before archiving.):
-
-`$ sudo rapiddisk --archive rd0 rd0-bak.dat`
-
-To restore an archived volume to an existing RapidDisk volume:
-
-`$ sudo rapiddisk --restore rd0-bak.dat rd1`
 
 To view the module’s current settings and a volume summary:
 
