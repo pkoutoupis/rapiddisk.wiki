@@ -4,21 +4,21 @@ The RapidDisk RESTful API is exposed through the rapiddiskd daemon. The default 
 
 After installation, to start the service via systemd:
 
-# systemctl start rapiddiskd.service
+    $ sudo systemctl start rapiddiskd.service
 
 To check the status of the service via systemd:
 
-  # systemctl status rapiddiskd.service
+    $ sudo systemctl status rapiddiskd.service
 
 
 To stop the service via systemd:
 
-  # systemctl stop rapiddiskd.service
+    $ sudo systemctl stop rapiddiskd.service
 
 
 To start the service at boot via systemd:
 
-  # systemctl enable rapiddiskd.service
+    $ sudo systemctl enable rapiddiskd.service
 
 
  
