@@ -33,10 +33,10 @@ status code: 200 (on success)
 
 Check the status of the daemon. Example output:
 
-  { 
-    "status": "OK",
-    "version": "7.0.0"
-  }
+    { 
+      "status": "OK",
+      "version": "7.0.0"
+    }
 
 ## GET /v1/showRapidDiskCacheStatistics/@cache
 
