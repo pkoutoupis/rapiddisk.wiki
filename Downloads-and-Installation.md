@@ -9,7 +9,7 @@ Change into the directory and run the Makefile to build the management utility a
     $ cd rapiddisk
     $ make
 
-_NOTE – To build the rapiddisk management utility, you will need to have libjansson development library files installed on your host system._
+_NOTE – To build the rapiddisk management utility, you will need to have libjansson and libmicrohttpd development library files installed on your host system._
 
 _NOTE – To build the kernel module, you are required to having either the full kernel source or the kernel headers installed for your current kernel revision._
 
