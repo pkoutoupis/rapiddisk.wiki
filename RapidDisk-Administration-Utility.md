@@ -160,7 +160,7 @@ While the rapiddisk administration utility checks for all of these (except for t
 
 Listing all current mappings with detailed information:
 
-    $ sudo rapiddisk --list
+    $ sudo rapiddisk -l
     rapiddisk 4.0
     Copyright 2011-2016 Petros Koutoupis
     
@@ -172,33 +172,33 @@ Listing all current mappings with detailed information:
     
     List of RapidDisk-Cache mapping(s):
     
-     RapidDisk-Cache Target 1: rc_sdb	Cache: rd1  Target: sdb (WRITETHROUGH)
+     RapidDisk-Cache Target 1: rc-wt_sdb	Cache: rd1  Target: sdb (WRITETHROUGH)
 
 All newly mapped devices will be accessible from the /dev/mapper directory path. Creating a mapping:
 
-    $ sudo rapiddisk --cache-map rd0 /dev/sdb
+    $ sudo rapiddisk -m rd0 -b /dev/sdb
     rapiddisk 4.0
     Copyright 2011-2016 Petros Koutoupis
 
-    Command to map rc_sdb with rd0 and /dev/sdb has been sent.
-    Verify with "--list"
+    Command to map rc-wt_sdb with rd0 and /dev/sdb has been sent.
+    Verify with "-l"
 
 Removing a mapping:
 
-    $ sudo rapiddisk --cache-unmap rc_sdb
+    $ sudo rapiddisk -u rc-wt_sdb
     rapiddisk 4.0
     Copyright 2011-2016 Petros Koutoupis
     
-    Command to unmap rc_sdb has been sent.
-    Verify with "--list"
+    Command to unmap rc-wt_sdb has been sent.
+    Verify with "-l"
 
 Working with a mapping:
 
-    $ sudo mke2fs -F /dev/mapper/rc_sdb
-    $ sudo mkdir /mnt/rc_sdb
-    $ sudo mount /dev/mapper/rc_sdb /mnt/rc_sdb
+    $ sudo mke2fs -F /dev/mapper/rc-wt_sdb
+    $ sudo mkdir /mnt/rc-wt_sdb
+    $ sudo mount /dev/mapper/rc-wt_sdb /mnt/rc-wt_sdb
 
 Other Device-Mapper specific commands:
 
-    $ sudo dmsetup status rc_sdb
-    $ sudo dmsetup table rc_sdb
+    $ sudo dmsetup status rc-wt_sdb
+    $ sudo dmsetup table rc-wt_sdb
