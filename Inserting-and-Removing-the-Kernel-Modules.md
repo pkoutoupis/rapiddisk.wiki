@@ -90,4 +90,4 @@ Obtaining module information (module must be loaded into kernel)
 
 When invoking a DKMS install via the source code’s Makefile, the installer will copy the module source in the /usr/src directory path and then run the dkms utility to add, built, and install the collection of modules. The advantage to doing this is that whenever your kernel updates, the dkms infrastructure will automatically rebuild the modules and install them for the new kernel. That way, on your next system reboot to the new kernel image, you will also have the modules available without interruption. To invoke the DKMS install, type the following at the root of the package source:
 
-`$ sudo make dkms`
+`$ sudo make dkms-install`
