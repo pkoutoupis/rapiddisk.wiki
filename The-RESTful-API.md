@@ -104,30 +104,111 @@ Retrieve rapiddisk/cache information. Example output:
       ]
     }
 
-## PUT /v1/resizeRapidDisk
+## POST /v1/createRapidDisk/@size
 
-    { 
-      "rapidDisk" : "rxd0",
-      "size" : 128
+ex) curl -X POST -s 127.0.0.1:9118/v1/createRapidDisk/128|jq .
+
+status code: 200 (on success)
+
+Create a rapiddisk volume. Example output:
+
+    {
+      "status": "Success"
     }
 
-The return is an error code alongside the execution message.
+## POST /v1/resizeRapidDisk/@volume/@size
 
-## POST /v1/createRapidDiskCacheMapping
+ex) curl -X POST -s 127.0.0.1:9118/v1/resizeRapidDisk/rd0/128|jq .
 
-    { 
-      "rapidDisk" : "rxd0",
-      "sourceDrive" : "/dev/sdb"
+status code: 200 (on success)
+
+Resize an existing rapiddisk volume. Example output:
+
+    {
+      "status": "Success"
     }
 
-The return is an error code alongside the execution message.
+## POST /v1/flushRapidDisk/@volume
 
-## DELETE /v1/removeRapidDisk/@disk
+ex) curl -X POST -s 127.0.0.1:9118/v1/flushRapidDisk/rd0|jq .
 
-Where @disk is the RapidDisk node name (i.e. rxd0).
-The return is an error code alongside the execution message.
+status code: 200 (on success)
 
-## DELETE /v1/removeRapidDiskCacheMapping/@cache
+Flush the memory of an existing rapiddisk volume. Example output:
 
-Where @cache is the RapidDisk-Cache node name (i.e. rxc0).
-The return is an error code alongside the execution message.
+    {
+      "status": "Success"
+    }
+
+## POST /v1/removeRapidDisk/@volume
+
+ex) curl -X POST -s 127.0.0.1:9118/v1/removeRapidDisk/rd0|jq .
+
+status code: 200 (on success)
+
+Remove an existing rapiddisk volume. Example output:
+
+    {
+      "status": "Success"
+    }
+
+## POST /v1/createRapidDiskCache/@volume/@source/@policy
+
+ex) curl -X POST -s 127.0.0.1:9118/v1/createRapidDiskCache/rd0/sdb/write-through|jq .
+
+Supported caching policies:
+* write-through
+* write-around
+
+status code: 200 (on success)
+
+Create a rapiddisk-cache volume. Example output:
+
+    {
+      "status": "Success"
+    }
+
+## POST /v1/removeRapidDiskCache/@volume
+
+ex) curl -X POST -s 127.0.0.1:9118/v1/removeRapidDiskCache/rc-wt_sdb|jq .
+
+status code: 200 (on success)
+
+Remove an existing rapiddisk-cache volume. Example output:
+
+    {
+      "status": "Success"
+    }
+
+## GET /v1/showRapidDiskCacheStats/@volume
+
+ex) curl -s --output - 127.0.0.1:9118/v1/showRapidDiskCacheStats/rc-wt_sdb|tail -n1|jq .
+
+status code: 200 (on success)
+
+Retrieve cache statistics from an existing rapiddisk-cache volume. Example output:
+
+    {
+      "statistics": [
+        {
+          "cache_stats": [
+            {
+              "device": "rc-wt_loop7",
+              "reads": 527,
+              "writes": 1,
+              "cache_hits": 264,
+              "replacement": 0,
+              "write_replacement": 0,
+              "read_invalidates": 1,
+              "write_invalidates": 1,
+              "uncached_reads": 1,
+              "uncached_writes": 0,
+              "disk_reads": 263,
+              "disk_writes": 1,
+              "cache_reads": 264,
+              "cache_writes": 263
+            }
+          ]
+        }
+      ]
+    }
