@@ -8,90 +8,74 @@ The RapidDisk user administration utility simplifies the management of the Rapid
      
      
      NAME
-           rapiddisk  -  An  administration  tool to manage the RapidDisk RAM disk
-           devices and RapidDisk-Cache mappings.
-    
+       rapiddisk - An administration tool to manage the RapidDisk RAM disk de‐
+       vices and RapidDisk-Cache mappings.
+
      SYNOPSIS
-           rapiddisk [ -h | -v ] function [ parameters: unit | size | cache & source  |
-           mode ]
-    
+       rapiddisk [ -h | -v ] function [ parameters ]
+
      DESCRIPTION
-           rapiddisk  is  a  RapidDisk module management tool. The tool allows the
-           user to list all attached RapidDisk devices, with the ability to dynam‐
-           ically  attach  a new RapidDisk block devices and detach existing ones.
-           It also is capable of mapping and unmapping an RapidDisk volumes  as  a
-           Write-Through or Write Around cache to any block device via the
-           RapidDisk-Cache kernel module.
-    
-       Options
-           -h     Invoke the help menu.
-    
-           -v     Display the version number.
-    
-       Function
-           --attach
-                  Dynamically attach new RapidDisk devices.
-    
-           --detach
-                  Dynamically detach RapidDisk devices.
-    
-           --list List all attached RapidDisk devices.
+       rapiddisk is a RapidDisk module management tool to manage RapidDisk RAM
+       disk devices. Dynamically create, remove, resize RAM volumes and if de‐
+       sired, map or unmap them as a cache volume to any block device.
 
-           --list-json
-                  List all attached RapidDisk devices  in  JSON  format  (only  if
-                  enabled during compilation).
+     Options
+       -h     Invoke the help menu.
 
-           --short-list
-                  List all attached RapidDisk devices in script friendly format.
-    
-           --flush
-                  Erase all data to a specified RapidDisk device (dangerous).
-    
-           --resize
-                  Dynamically grow the size of an existing RapidDisk device.
-    
-           --cache-map
-                  Map  an  RapidDisk  device  as  a  caching node to another block
-                  device.
-    
-           --cache-unmap
-                  Map an RapidDisk device as  a  caching  node  to  another  block
-                  device.
-    
-           --stat-cache
-                  Obtain RapidDisk-Cache Mappings statistics.
-    
-       Parameters (if applicable)
-           [size] Specify desired size of attaching RAM disk device in MBytes.
-    
-           [unit] Specify unit number of RAM disk device to detach.
-    
-           [source]
-                  Specify block device to map cache to.
-    
-           [mode]
-                  Write Through (wt) or Write Around (wa) for cache.
-    
-     EXAMPLES
-           rapiddisk --list
+       -v     Display the version number.
 
-           rapiddisk --list-json
+     Functions
+       -a     Attach RAM disk device (size in MBytes).
+
+       -b     Backend block device absolute path (for cache mapping).
+
+       -c     Input capacity for  size  or  resize  of  RAM  disk  device  (in
+              MBytes).
+
+       -d     Detach RAM disk device.
+
+       -f     Erase all data to a specified RapidDisk device (dangerous).
+
+       -j     Enable JSON formatted output.
+
+       -l     List all attached RAM disk devices.
+
+       -m     Map  an  RapidDisk device as a caching node to another block de‐
+              vice.
+
+       -p     Define cache policy (default: write-through).
+
+       -r     Dynamically grow the size of an existing RapidDisk device.
+
+       -s     Obtain RapidDisk-Cache Mappings statistics.
+
+       -u     Unmap a RapidDisk device from another block device.
+
+     Parameters (if applicable)
+       [size] Specify desired size of attaching RAM disk device in MBytes.
+
+       [mode] Write Through (wt) or Write Around (wa) for cache.
     
-           rapiddisk --attach 64
-    
-           rapiddisk --detach rd2
-    
-           rapiddisk --resize rd2 128
-    
-           rapiddisk --cache-map rd1 /dev/sdb
-    
-           rapiddisk --cache-map rd1 /dev/sdb wt
-    
-           rapiddisk --cache-unmap rc_sdb
-    
-           rapiddisk --stat-cache rc_sdb
-    
-           rapiddisk --flush rd2
+     EXAMPLES USAGE
+       rapiddisk -l
+
+       rapiddisk -l -j
+
+       rapiddisk -a 64
+
+       rapiddisk -d rd2
+
+       rapiddisk -r rd2 -c 128
+
+       rapiddisk -m rd1 -b /dev/sdb
+
+       rapiddisk -m rd1 -b /dev/sdb -p wt
+
+       rapiddisk -u rc-wt_sdb
+
+       rapiddisk -s rc-wt_sdb
+
+       rapiddisk -f rd2
     
      EXIT STATUS
            rapiddisk returns a zero exit status if no error occurs during operation. A
@@ -113,45 +97,49 @@ Through a single management interface (/sys/kernel/rapiddisk/mgmt), the module i
 
 To list all attached RapidDisk volumes:
 
-`$ sudo rapiddisk --list`
+`$ sudo rapiddisk -l`
 
 To list all volumes in JSON format:
 
-    $ rapiddisk --list-json|sed '1,3d'| jq .
+    $ rapiddisk -l -j|sed '1,3d'| jq .
     {
       "volumes": [
         {
-          "rapidDisk": "rd0",
-          "size": 67108864
+          "rapiddisk": [
+            {
+              "device": "rd1",
+              "size": 67108864
+            },
+            {
+              "device": "rd0",
+              "size": 67108864
+            }
+          ]
         },
         {
-          "rapidDisk": "rd1",
-          "size": 134217728
-        },
-        {
-          "rapidDisk": "rd2",
-          "size": 33554432
-        },
-        {
-          "mode": "write-through",
-          "rapidDisk-Cache": "rc-wt_sdb",
-          "source": "sdb",
-          "cache": "rd1"
+          "rapiddisk_cache": [
+            {
+              "device": "rc-wa_loop7",
+              "cache": "rd0",
+              "source": "loop7",
+              "mode": "write-around"
+            }
+          ]
         }
       ]
     }
 
 To attach a new RapidDisk volume (128 MB in example – Note – All newly attached volumes will appear in the /dev directory path (e.g. /dev/rd0)):
 
-`$ sudo rapiddisk --attach 128`
+`$ sudo rapiddisk -a 128`
 
 To detach an existing RapidDisk volume:
 
-`$ sudo rapiddisk --detach rd2`
+`$ sudo rapiddisk -d rd2`
 
 To resize an existing RapidDisk volume:
 
-`$ sudo rapiddisk --resize rd0 256`
+`$ sudo rapiddisk -r rd0 -c 256`
 
 To view the module’s current settings and a volume summary:
 
