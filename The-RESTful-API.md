@@ -25,27 +25,18 @@ To start the service at boot via systemd:
 
 # The API
 
-## GET /v1/listAllRapidDiskVolumes
+## GET /v1/checkServiceStatus
 
-Obtain a list of all RapidDisk / RapidDisk-Cache Volumes.
+ex) curl -s --output - 127.0.0.1:9118/v1/checkServiceStatus|jq .
 
-    {
-       "volumes": [
-           {
-               "rapidDisk": "rxd0",
-               "size": 67108864
-           },
-           {
-               "rapidDisk": "rxd1",
-               "size": 134217728
-           },
-           {
-               "rapidDisk-Cache": "rxc0",
-               "cache": "rxd0",
-               "source": "sdb"
-           }
-       ]
-    }
+status code: 200 (on success)
+
+Check the status of the daemon. Example output:
+
+  { 
+    "status": "OK",
+    "version": "7.0.0"
+  }
 
 ## GET /v1/showRapidDiskCacheStatistics/@cache
 
