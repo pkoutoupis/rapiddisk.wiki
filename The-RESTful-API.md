@@ -38,22 +38,71 @@ Check the status of the daemon. Example output:
       "version": "7.0.0"
     }
 
-## GET /v1/showRapidDiskCacheStatistics/@cache
+## GET /v1/listAllResources
 
-Where @cache is the RapidDisk-Cache node name (i.e. rxc0).
+ex) curl -s --output - 127.0.0.1:9118/v1/listAllResources|jq .
 
-    {
-       "errorCode": 0,
-       "message": "reads(83) writes(0) cache hits(0) replacement(0) write replacement(0) read invalidates(0) write invalidates(0) uncached reads(83) uncached writes(0) disk reads(83) disk writes(0) cache reads(0) cache writes(0)"
-    }
+status code: 200 (on success)
 
-## POST /v1/createRapidDisk
+Retrieve system resource information. Example output:
 
     { 
-      "size" : 64
+      "resources": [
+        { 
+          "memory": [
+            { 
+              "mem_total": 2084130816,
+              "mem_free": 229003264
+            }
+          ]
+        },
+        { 
+          "volumes": [
+            { 
+              "device": "sda",
+              "size": 26843545600,
+              "vendor": "ATA",
+              "model": "VBOX"
+            }
+          ]
+        }
+      ]
     }
 
-The return is an error code alongside the execution message.
+## GET /v1/listRapidDiskVolumes
+
+ex) curl -s --output - 127.0.0.1:9118/v1/listRapidDiskVolumes|jq .
+
+status code: 200 (on success)
+
+Retrieve rapiddisk/cache information. Example output:
+
+    { 
+      "volumes": [
+        { 
+          "rapiddisk": [
+            { 
+              "device": "rd1",
+              "size": 67108864
+            },
+            {
+              "device": "rd0",
+              "size": 67108864
+            }
+          ]
+        },
+        {
+          "rapiddisk_cache": [
+            {
+              "device": "rc-wa_loop7",
+              "cache": "rd0",
+              "source": "loop7",
+              "mode": "write-around"
+            }
+          ]
+        }
+      ]
+    }
 
 ## PUT /v1/resizeRapidDisk
 
