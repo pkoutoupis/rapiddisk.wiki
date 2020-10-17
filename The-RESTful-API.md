@@ -1,36 +1,26 @@
 # Configuring for the RESTful API
 
-The RapidDisk RESTful API utilizes the Fat-Free Framework (f3). This framework requires PHP 5.4 or later. When installed you will need to make the following adjustments.
+The RapidDisk RESTful API is exposed through the rapiddiskd daemon. The default port is 9118, however, you can specify the port during execution. You can also start this daemon manually or via systemd:
 
-Create an .htaccess in the /var/www/html/rapiddisk/ directory with the following contents:
+After installation, to start the service via systemd:
 
-    RewriteEngine On
-    RewriteCond %{REQUEST_FILENAME} !-f
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_FILENAME} !-l
-    RewriteRule .* index.php [L,QSA]
+# systemctl start rapiddiskd.service
 
-Make an adjustment to the always_populate_raw_post_data in the /etc/php.ini file with the following command:
+To check the status of the service via systemd:
 
-`# sed -i 's/;always_populate_raw_post_data = -1/always_populate_raw_post_data = -1/g' /etc/php.ini`
+  # systemctl status rapiddiskd.service
 
-Adjust where appropriate but update your /etc/httpd/conf/httpd.conf to the following:
 
-    DocumentRoot "/var/www/html/rapiddisk"
-    <Directory "/var/www/html/rapiddisk">
-        Options -Indexes +FollowSymLinks +Includes
-        AllowOverride All
-        Order allow,deny
-        Allow from All
-    </Directory>
+To stop the service via systemd:
 
-The following configuration are meant for testing purposes only and you will need to configure your Firewall, SELinux, and sudoers file to accommodate your environment:
+  # systemctl stop rapiddiskd.service
 
-    # iptables -F
-    # setenforce 0
-    # echo "Defaults:root      !requiretty" >> /etc/sudoers
-    # echo "Defaults:apache    !requiretty" >> /etc/sudoers
-    # echo "apache ALL=NOPASSWD: /sbin/rapiddisk" >> /etc/sudoers
+
+To start the service at boot via systemd:
+
+  # systemctl enable rapiddiskd.service
+
+
  
 
 # The API
