@@ -1,6 +1,6 @@
 # RapidDisk Administration Utility
 
-The RapidDisk user administration utility simplifies the management of the RapidDisk and RapidDisk-Cache modules.
+The RapidDisk user administration utility simplifies the management of the RapidDisk and RapidDisk-Cache modules. For legacy `rapiddisk` management, please refer to the `misc/rapiddisk-legacy/rapiddisk-legacy.sh` and the `misc/rapiddisk-legacy/README.md` for instructions on how to use it.
 
 ## Manual Page
      RAPIDDISK(1)                    GENERAL COMMANDS                    RAPIDDISK(1)
