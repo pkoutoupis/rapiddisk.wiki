@@ -43,7 +43,11 @@ The RapidDisk user administration utility simplifies the management of the Rapid
        -m     Map  an  RapidDisk device as a caching node to another block de‐
               vice.
 
-       -p     Define cache policy (default: write-through).
+       -p     Define cache policy: write-through (wt),  write-around  (wa)  or
+              writeback  (wb) (dangerous) (default: write-through).  Writeback
+              caching is supplied by the dm-writecache kernel  module  and  is
+              not intended for production use as it may result in data loss on
+              hardware/power failure.
 
        -r     Dynamically grow the size of an existing RapidDisk device.
 
@@ -70,6 +74,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
        rapiddisk -m rd1 -b /dev/sdb
 
        rapiddisk -m rd1 -b /dev/sdb -p wt
+
+       rapiddisk -m rd3 -b /dev/mapper/rc-wa_sdb -p wb
 
        rapiddisk -u rc-wt_sdb
 
