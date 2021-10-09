@@ -94,3 +94,7 @@ This may be alarming at first but note that it does not affect functionality of 
 `Aug 23 13:49:22 unknown0800275CBC7A kernel: [12516.633704] rapiddisk: 0x2285 invalid ioctl.`
 
 Again, this is not a bug or a real issue. All operations will continue as expected. If you wish to further dive into the ZFS code to observe this call, it can be found in the cmd/zpool/zpool_vdev.c file and in the function check_sector_size_database().
+
+### How can I enable RapidDisk-Cache in Writeback mode during system boot on my OS drive?
+
+While it isn't advised and due to the volatile nature of RAM to enable writeback caching on a system drive or any drive where the data matters, there are simple instructions preserved [here](https://github.com/pkoutoupis/rapiddisk/issues/67#issuecomment-933908505).
