@@ -98,3 +98,10 @@ Again, this is not a bug or a real issue. All operations will continue as expect
 ### How can I enable RapidDisk-Cache in Writeback mode during system boot on my OS drive?
 
 While it isn't advised and due to the volatile nature of RAM to enable writeback caching on a system drive or any drive where the data matters, there are simple instructions preserved [here](https://github.com/pkoutoupis/rapiddisk/issues/67#issuecomment-933908505).
+
+### My data is not flushing to the backing store on shutdown when I enable RapidDisk-Cache in Writeback mode?
+
+The "unmap" command with the `rapiddisk` utility forces this flush before unmapping the volatile RAM drive from the persistent backing store but if this is configured for your OS drive, that will likely not be possible. You may need to write and configure a shutdown script such as an rc or systemd service file to run a command like this:
+```
+dmsetup message /dev/mapper/<device name> 0 flush
+```
