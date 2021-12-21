@@ -138,7 +138,7 @@ To list all attached RapidDisk volumes:
 
 To list all volumes in JSON format:
 
-    $ rapiddisk -l -j|sed '1,3d'| jq .
+    $ sudo rapiddisk -l -j|sed '1,3d'| jq .
     {
       "volumes": [
         {
@@ -241,6 +241,27 @@ Other Device-Mapper specific commands:
     $ sudo dmsetup table rc-wt_sdb
 
 ## NVMe Target Management of RapidDisk Volumes
+
+List all NVMe Target ports:
+
+    $ sudo rapiddisk -N
+
+List all NVMe Target ports in JSON format:
+
+    $ rapiddisk -N -j|sed '1,3d'|jq .
+    {
+      "targets": [
+        {
+          "nvmet_ports": [
+            {
+              "port": 0,
+              "address": "10.0.0.185",
+              "protocol": "tcp"
+            }
+          ]
+        }
+      ]
+    }
 
 To create an NVMe Target port:
 
