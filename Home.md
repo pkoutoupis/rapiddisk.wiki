@@ -36,6 +36,7 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 * Scott McGillivray
 * Boian Berberov
 * Shub77
+* Matteo Tenca
 
 ## In The Media
 
