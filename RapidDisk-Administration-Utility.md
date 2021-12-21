@@ -239,3 +239,29 @@ Other Device-Mapper specific commands:
 
     $ sudo dmsetup status rc-wt_sdb
     $ sudo dmsetup table rc-wt_sdb
+
+## NVMe Target Management of RapidDisk Volumes
+
+To create an NVMe Target port:
+
+    $ sudo rapiddisk -i eno1 -P 1 -t tcp
+
+To remove an [unused] NVMe Target port:
+
+    $ sudo rapiddisk -X -P 1
+
+To export a RapidDisk volume via an NVMe Target port:
+
+    $ sudo rapiddisk -e -b rd1 -P 1 -H nqn.host1
+
+To unexport a RapidDisk volume from an NVMe Target port:
+
+    $ sudo rapiddisk -x -b rd1 -P 1
+
+To unexport a RapidDisk volume from an an existing NVMe Target host:
+
+    $ sudo rapiddisk -x -b rd1 -H nqn.host1
+
+To completely remove a RapidDisk volume from the NVMe Target subsystem:
+
+    $ sudo rapiddisk -x -b rd1
