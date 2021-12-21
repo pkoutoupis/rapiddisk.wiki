@@ -231,7 +231,7 @@ If it is writeback cache, it will look like this:
       ]
     }
 
-## /v1/listAllNVMeTargets
+## GET /v1/listAllNVMeTargets
 
 ex) curl -s --output - 10.0.0.185:9118/v1/listAllNVMeTargets|jq .
 
@@ -270,7 +270,7 @@ Retrieve cache statistics from an existing rapiddisk-cache volume. Example outpu
       ]
     }
 
-## /v1/listAllNVMePorts
+## GET /v1/listAllNVMePorts
 
 ex) curl -s --output - 10.0.0.185:9118/v1/listAllNVMePorts|jq .
 
