@@ -263,6 +263,50 @@ List all NVMe Target ports in JSON format:
       ]
     }
 
+List all exported NVMe Target volumes:
+
+    $ sudo rapiddisk -n
+
+List all exported NVMe Target volumes in JSON:
+
+    $ sudo rapiddisk -n -j|sed '1,3d'|jq .
+    {
+      "targets": [
+        {
+          "nvmet_targets": [
+            {
+              "nqn": "nqn.2021-06.org.rapiddisk:dev-machine-rd1",
+              "namespace": 1,
+              "device": "/dev/rd1",
+              "enabled": "true"
+            },
+            {
+              "nqn": "nqn.2021-06.org.rapiddisk:dev-machine-rd0",
+              "namespace": 1,
+              "device": "/dev/rd0",
+              "enabled": "true"
+            }
+          ]
+        },
+        {
+          "nvmet_ports": [
+            {
+              "port": 0,
+              "address": "10.0.0.185",
+              "protocol": "tcp",
+              "nqn": "nqn.2021-06.org.rapiddisk:dev-machine-rd1"
+            },
+            {
+              "port": 0,
+              "address": "10.0.0.185",
+              "protocol": "tcp",
+              "nqn": "nqn.2021-06.org.rapiddisk:dev-machine-rd0"
+            }
+          ]
+        }
+      ]
+    }
+
 To create an NVMe Target port:
 
     $ sudo rapiddisk -i eno1 -P 1 -t tcp
