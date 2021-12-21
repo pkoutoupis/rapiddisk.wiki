@@ -212,3 +212,82 @@ Retrieve cache statistics from an existing rapiddisk-cache volume. Example outpu
         }
       ]
     }
+
+If it is writeback cache, it will look like this:
+
+    {
+      "statistics": [
+        {
+          "cache_stats": [
+            {
+              "device": "rc-wb_sdd",
+              "errors": 0,
+              "num_blocks": 16320,
+              "num_free_blocks": 16320,
+              "num_wb_blocks": 0
+            }
+          ]
+        }
+      ]
+    }
+
+## /v1/listAllNVMeTargets
+
+ex) curl -s --output - 10.0.0.185:9118/v1/listAllNVMeTargets|jq .
+
+status code: 200 (on success)
+
+Retrieve cache statistics from an existing rapiddisk-cache volume. Example output:
+
+    {
+      "targets": [
+        {
+          "nvmet_targets": [
+            {
+              "nqn": "rd1-test",
+              "namespace": 2,
+              "device": "/dev/rd2",
+              "enabled": "true"
+            },
+            {
+              "nqn": "rd1-test",
+              "namespace": 1,
+              "device": "/dev/rd1",
+              "enabled": "true"
+            }
+          ]
+        },
+        {
+          "nvmet_ports": [
+            {
+              "port": 1,
+              "address": "10.0.0.185",
+              "protocol": "tcp",
+              "nqn": "rd1-test"
+            }
+          ]
+        }
+      ]
+    }
+
+## /v1/listAllNVMePorts
+
+ex) curl -s --output - 10.0.0.185:9118/v1/listAllNVMePorts|jq .
+
+status code: 200 (on success)
+
+Retrieve cache statistics from an existing rapiddisk-cache volume. Example output:
+
+    {
+      "targets": [
+        {
+          "nvmet_ports": [
+            {
+              "port": 1,
+              "address": "10.0.0.185",
+              "protocol": "tcp"
+            }
+          ]
+        }
+      ]
+    }
