@@ -9,7 +9,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
      
      NAME
        rapiddisk - An administration tool to manage the RapidDisk RAM disk de‐
-       vices and RapidDisk-Cache mappings.
+       vices and RapidDisk-Cache mappings. And export those volumes across an
+       NVMe Target network.
 
      SYNOPSIS
        rapiddisk [ -h | -v ] function [ parameters ]
@@ -34,7 +35,15 @@ The RapidDisk user administration utility simplifies the management of the Rapid
 
        -d     Detach RAM disk device.
 
+       -e     Export a RapidDisk block device as an NVMe Target.
+
        -f     Erase all data to a specified RapidDisk device (dangerous).
+
+       -H     The host to export / unexport the NVMe Target to / from.
+
+       -i     Define the network interface to enable for NVMe  Target  export‐
+              ing.  Port  must not already exist and interface must not be al‐
+              ready enabled.
 
        -j     Enable JSON formatted output.
 
@@ -42,6 +51,10 @@ The RapidDisk user administration utility simplifies the management of the Rapid
 
        -m     Map  an  RapidDisk device as a caching node to another block de‐
               vice.
+
+       -N     List only enabled NVMe Target ports.
+
+       -n     List RapidDisk enabled NVMe Target exports.
 
        -p     Define cache policy: write-through (wt),  write-around  (wa)  or
               writeback  (wb) (dangerous) (default: write-through).  Writeback
@@ -53,7 +66,17 @@ The RapidDisk user administration utility simplifies the management of the Rapid
 
        -s     Obtain RapidDisk-Cache Mappings statistics.
 
+       -t     Define  the  NVMe  Target  port's transfer protocol (i.e. tcp or
+              rdma).
+
        -u     Unmap a RapidDisk device from another block device.
+
+       -X     Remove the NVMe Target port (must be unused).
+
+       -x     Unexport a RapidDisk block device from an NVMe Target. To remove
+              export  to host or port, only define the host and / or port. Not
+              defining a host or port will result in the  block  device  being
+              removed from the NVMe Target subsystem.
 
      Parameters (if applicable)
        [size] Specify desired size of attaching RAM disk device in MBytes.
@@ -82,6 +105,14 @@ The RapidDisk user administration utility simplifies the management of the Rapid
        rapiddisk -s rc-wt_sdb
 
        rapiddisk -f rd2
+
+       rapiddisk -i eth0 -P 1 -t tcp
+
+       rapiddisk -X -P 1
+
+       rapiddisk -e -b rd3 -P 1 -H nqn.host1
+
+       rapiddisk -x -b rd3 -P 1 -H nqn.host1
     
      EXIT STATUS
            rapiddisk returns a zero exit status if no error occurs during operation. A
