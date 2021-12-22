@@ -41,7 +41,7 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 ## In The Media
 
 * [Rethinking RAID (on Linux) (ADMIN Magazine 2021)](https://www.admin-magazine.com/HPC/Articles/Rethinking-RAID-on-Linux)
-* [Building a Virtual NVMe Drive (ADMIN Magazine 2020)] (https://www.admin-magazine.com/HPC/Articles/Creating-Virtual-SSDs)
+* [Building a Virtual NVMe Drive (ADMIN Magazine 2020)](https://www.admin-magazine.com/HPC/Articles/Creating-Virtual-SSDs)
 * [Linux Journal: New Products (5/2016 Issue 265)](http://downloads.rapiddisk.org/pub/documentation/pr/Linux-Journal-2016-05_RapidDisk.pdf)
 * [Linux.com: Introducing RapidDisk 3.0](https://www.linux.com/blog/introducing-rapiddisk-30)
 * [Linux Journal: Advanced Hard Drive Caching Techniques (9/2013 Issue 233)](http://www.linuxjournal.com/content/advanced-hard-drive-caching-techniques)
