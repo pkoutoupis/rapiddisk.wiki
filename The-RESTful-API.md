@@ -1,6 +1,6 @@
 # Configuring for the RESTful API
 
-The RapidDisk RESTful API is exposed through the rapiddiskd daemon. The default port is 9118, however, you can specify the port during execution. You can also start this daemon manually or via systemd:
+The RapidDisk RESTful API is exposed through the rapiddiskd daemon. The default port is 9118, however, you can specify the port during execution. Please ensure that the port is open for TCP within your firewall rules. You can also start this daemon manually or via systemd:
 
 After installation, to start the service via systemd:
 
