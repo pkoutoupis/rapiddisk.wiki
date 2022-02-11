@@ -37,6 +37,7 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 * Boian Berberov
 * Shub77
 * Matteo Tenca
+* betawaffle
 
 ## In The Media
 
