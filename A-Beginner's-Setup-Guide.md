@@ -1,4 +1,4 @@
-Thank you to @singlecheeze for going through the steps and documenting this.
+Thank you to **@singlecheeze** for going through the steps and documenting this.
 
 # Installation steps for a dkms install.
 
