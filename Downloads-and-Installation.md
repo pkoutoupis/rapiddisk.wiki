@@ -28,3 +28,8 @@ To build and install: `$ sudo make dkms-uninstall`
 Install: `$ sudo make tools-install`
 
 Uninstall: `$ sudo make tools-uninstall`
+
+# Installing from existing Linux Distributions
+
+* Ubuntu: [https://launchpad.net/~matteotenca/+archive/ubuntu/rapiddisk](https://launchpad.net/~matteotenca/+archive/ubuntu/rapiddisk)
+* Arch: [https://aur.archlinux.org/packages/rapiddisk-dkms](https://aur.archlinux.org/packages/rapiddisk-dkms)
