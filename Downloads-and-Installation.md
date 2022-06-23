@@ -33,3 +33,4 @@ Uninstall: `$ sudo make tools-uninstall`
 
 * Ubuntu: [https://launchpad.net/~matteotenca/+archive/ubuntu/rapiddisk](https://launchpad.net/~matteotenca/+archive/ubuntu/rapiddisk)
 * Arch: [https://aur.archlinux.org/packages/rapiddisk-dkms](https://aur.archlinux.org/packages/rapiddisk-dkms)
+* Debian: [https://ftp-master.debian.org/new/rapiddisk_8.2.0-1.html](https://ftp-master.debian.org/new/rapiddisk_8.2.0-1.html)
