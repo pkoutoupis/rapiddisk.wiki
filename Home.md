@@ -8,6 +8,7 @@ While other distribution may and will work, the RapidDisk collection is official
 
 * [Red Hat](http://www.redhat.com/)
 * [CentOS](http://www.centos.org/)
+* [Rocky Linux](https://rockylinux.org/)
 * [Ubuntu](http://www.ubuntu.com/)
 * [OpenSUSE](http://www.opensuse.org/) 
 
