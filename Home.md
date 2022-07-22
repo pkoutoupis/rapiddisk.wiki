@@ -42,6 +42,7 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 
 ## In The Media
 
+* [Reality 2.0 Episode 119: RapidDisk and Open Source Maintainership](https://www.reality2cast.com/119)
 * [Unleashing Accelerated Speeds with RAM Drives (ADMIN Magazine 2021)](https://www.admin-magazine.com/Archive/2021/64/Unleashing-Accelerated-Speeds-with-RAM-Drives)
 * [Rethinking RAID (on Linux) (ADMIN Magazine 2021)](https://www.admin-magazine.com/HPC/Articles/Rethinking-RAID-on-Linux)
 * [Building a Virtual NVMe Drive (ADMIN Magazine 2020)](https://www.admin-magazine.com/HPC/Articles/Creating-Virtual-SSDs)
