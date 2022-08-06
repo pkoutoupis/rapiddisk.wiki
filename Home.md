@@ -51,3 +51,7 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 * [Linux Journal: Advanced Hard Drive Caching Techniques (9/2013 Issue 233)](http://www.linuxjournal.com/content/advanced-hard-drive-caching-techniques)
 * [Wikipedia: List of RAM drive software](https://en.wikipedia.org/wiki/List_of_RAM_drive_software#RapidDisk)
 * [Phoronix: RapidDisk, A New Linux RAM Disk Kernel Module](http://www.phoronix.com/scan.php?page=news_item&px=OTc0Ng)
+
+## Video Tutorials
+
+* [RapidDisk Tutorial: Episode 1 - Installation and General Usage](https://www.youtube.com/watch?v=4rF5HpOsi4k)
