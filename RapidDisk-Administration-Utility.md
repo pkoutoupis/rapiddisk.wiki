@@ -47,6 +47,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
 
        -j     Enable JSON formatted output.
 
+       -L     Lock a RapidDisk block device (set to read-only).
+
        -l     List all attached RAM disk devices.
 
        -m     Map  an  RapidDisk device as a caching node to another block de‐
@@ -55,6 +57,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
        -N     List only enabled NVMe Target ports.
 
        -n     List RapidDisk enabled NVMe Target exports.
+
+       -P     The port to export / unexport the NVMe Target to / from.
 
        -p     Define cache policy: write-through (wt),  write-around  (wa)  or
               writeback  (wb) (dangerous) (default: write-through).  Writeback
@@ -68,6 +72,8 @@ The RapidDisk user administration utility simplifies the management of the Rapid
 
        -t     Define  the  NVMe  Target  port's transfer protocol (i.e. tcp or
               rdma).
+
+       -U     Unlock a RapidDisk block device (set to read-write).
 
        -u     Unmap a RapidDisk device from another block device.
 
@@ -105,6 +111,10 @@ The RapidDisk user administration utility simplifies the management of the Rapid
        rapiddisk -s rc-wt_sdb
 
        rapiddisk -f rd2
+
+       rapiddisk -L rd2
+
+       rapiddisk -U rd3
 
        rapiddisk -i eth0 -P 1 -t tcp
 
