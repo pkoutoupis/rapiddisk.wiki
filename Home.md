@@ -56,3 +56,4 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 
 * [RapidDisk Tutorial: Episode 1 - Installation and General Usage](https://www.youtube.com/watch?v=4rF5HpOsi4k)
 * [RapidDisk Tutorial: Episode 2 - NVMe Target Exporting](https://www.youtube.com/watch?v=1P2HnY74fk8)
+* [RapidDisk Tutorial: Episode 3 - The Daemon and the API](https://www.youtube.com/watch?v=AVdgvagXplc)
