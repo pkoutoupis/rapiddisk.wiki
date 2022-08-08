@@ -17,10 +17,13 @@ As defined in the rxdsk.c source file of the module, the following are for speci
 
 * #define INVALID_CDQUERY_IOCTL 0×5331
 * #define RD_GET_STATS 0×0529
+* #define RD_GET_USAGE 0x0530
 
 The INVALID_CDQUERY_IOCTL macro was implemented to work around an issue surfaced in later versions of udev in which, udev is unsure of the type of device and assuming that it may be a CDROM device, it sends an CDROM_GET_CAPABILITY (defined in include/linux/cdrom as 0×5331). This causes a couple of problems when creating an accessing the rxdsk block node. The macro was defined so we can appropriately return an -EINVAL upon detection.
 
 The RD_GET_STATS macro was implemented for possible future support of obtaining statistics for that RapidDisk volume but for now, it only reports the maximum accessed sector (max_blk_alloc in the rdsk_device structure) for archival/restoring support in the rapiddisk administration utility.
+
+The RD_GET_USAGE macro was implemented to retrieve a total number of pages allocated for the RapidDisk volume. When pages are invalidated, this value will update to reflect that.
 
 # RapidDisk Return Values
 
