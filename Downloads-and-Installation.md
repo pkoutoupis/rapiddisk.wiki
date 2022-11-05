@@ -15,7 +15,7 @@ _NOTE – To build the kernel module, you are required to having either the full
 
 If your build environments contains header and libraries files in a separate directory, you can set the CFLAGS and LDFLAGS accordingly:
 
-  $ CFLAGS="-I/home/MyUser/janssion/usr/local/include -I/home/MyUser/libmicrohttpd/include" LDFLAGS="-L/home/MyUser/janssion/usr/local/lib -ljansson -L/home/MyUser/libmicrohttpd/lib -lmicrohttpd" CC="cc $CFLAGS $LDFLAGS " make
+    $ CFLAGS="-I/home/MyUser/janssion/usr/local/include -I/home/MyUser/libmicrohttpd/include" LDFLAGS="-L/home/MyUser/janssion/usr/local/lib -ljansson -L/home/MyUser/libmicrohttpd/lib -lmicrohttpd" CC="cc $CFLAGS $LDFLAGS " make
 
 And install the management utility, kernel module, and man page (management utility is installed in /sbin): $ sudo make install
 
