@@ -48,6 +48,7 @@ To load the RapidDisk and RapidDisk-Cache modules at boot time, you can run the 
  
 **Red Hat / Fedora**
 
+    $ echo -ne "\nmodprobe rapiddisk max_sectors=2048 nr_requests=1024 2>&1 >/dev/null" > /etc/sysconfig/modules/rapiddisk.modules
     $ echo -ne "\nmodprobe rapiddisk-cache 2>&1 >/dev/null" >> /etc/sysconfig/modules/rapiddisk.modules
     $ chmod +x /etc/sysconfig/modules/rapiddisk.module
 
@@ -72,8 +73,8 @@ Remember, RapidDisk-Cache is a block level caching module. It will only work on 
 
 Next create the RapidDisk RAM drive of your desired size and then map it to the ZVOL:
 
-    $ sudo rapiddisk --attach 1024
-    $ sudo rapiddisk --cache-map rd0 /dev/zvol/rpool/vol1
+    $ sudo rapiddisk -a 1024
+    $ sudo rapiddisk -m rd0 -b /dev/zvol/rpool/vol1 -p wt
 
 You can also use the short /dev mapping of the same volume. In this case it would be /dev/zd0.
 
