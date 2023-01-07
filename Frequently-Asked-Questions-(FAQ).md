@@ -16,11 +16,11 @@ Aside from increasing productivity with little to no bottlenecks in accessing da
 
 As much as you see fit to do the job. So long as you do not exceeds the system’s limitations. We are not responsible for misuse or miscalculations and are not responsible for managing that for the user. As the user, you will need to determine how much the operating system will need to manage everything else and how much it can afford to use for our RAM disks.
 
-### LVM2: A pvcreate of a RapidDisk volume returns with a “volume not found” error.
+### Why do RapidDisk RAM drive volumes not work with LVM2?
 
-In your /etc/lvm/lvm.conf file do a global search for “types =” and add the following line:
+This is because partitioning is disabled with the RapidDisk RAM drives. However, RapidDisk-Cache volumes are still supported. To ensure support, make the following adjustment in your /etc/lvm/lvm.conf file (do a global search for “types =”) and add the following line:
 
-`types = [ "rd", 1 ]`
+`types = [ "rc", 1 ]`
 
 Then retry the pvcreate command. 
 
@@ -49,21 +49,17 @@ To load the RapidDisk and RapidDisk-Cache modules at boot time, you can run the 
 **Red Hat / Fedora**
 
     $ echo -ne "\nmodprobe rapiddisk-cache 2>&1 >/dev/null" >> /etc/sysconfig/modules/rapiddisk.modules
-    $ echo -ne "#!/bin/sh\nmodprobe dm-crypt 2>&1 >/dev/null" > /etc/sysconfig/modules/dm-crypt.modules
-    $ chmod +x /etc/sysconfig/modules/{rapiddisk,dm-crypt}.module
+    $ chmod +x /etc/sysconfig/modules/rapiddisk.module
 
 **Ubuntu / Debian**
 
     $ echo "rapiddisk max_sectors=2048 nr_requests=1024" >> /etc/modules
     $ echo "rapiddisk-cache" >> /etc/modules
-    $ echo "dm_mod" >> /etc/modules
-    $ echo "dm_crypt" >> /etc/module
 
 **SUSE / OpenSuse**
 
     $ echo rapiddisk > /etc/modules-load.d/rapiddisk.conf
     $ echo rapiddisk-cache >> /etc/modules-load.d/rapiddisk.conf
-    $ echo dm-crypt >> /etc/modules-load.d/rapiddisk.conf
     $ chmod 755 /etc/modules-load.d/rapiddisk.conf
  
 
