@@ -105,3 +105,7 @@ The "unmap" command with the `rapiddisk` utility forces this flush before unmapp
 ```
 dmsetup message /dev/mapper/<device name> 0 flush
 ```
+
+### Why am I seeing warning messages saying "note: length computed here"?
+
+Those aren't warnings. They are GCC compiler suggestion printed to stdout when the -O2 CFLAG is specified during compilation. This message started to show up sometime after GCC version 8 and has been addressed in GCC version 10.
