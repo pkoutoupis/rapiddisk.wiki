@@ -24,6 +24,16 @@ This is because partitioning is disabled with the RapidDisk RAM drives. However,
 
 Then retry the pvcreate command. 
 
+### When using RapidDisk-Cache volumes in LVM2, why does pvscan complain about seeing duplicate volumes?
+
+Well, it is because it *is* seeing duplicate volumes. For instance, let us assume that I am mapping a RAM drive to /dev/sdb and now I have /dev/mapper/rc-wa_sdb. If I pvcreate this volume, the label will be accessible on both the rc-wa_sdb mapping and again, on the underlying sdb backend device. To avoid any headaches with pvscan complaining about seeing duplicates, you will need to modify your /etc/lvm/lvm.conf. Under the device {} section, add a filter:
+
+`filter = [ "r|/dev/sdb|" ]`
+
+or if one already exists, append the device to it:
+
+`filter = [ "r|/dev/sdd|", "r|/dev/sdb|" ]`
+
 ### How much does it cost me to obtain and use RapidDisk?
 
 The best part of this solution is that it is free. It will only cost you a bit of time to learn, test and configure the solution.
