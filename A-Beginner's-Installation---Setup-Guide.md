@@ -6,13 +6,16 @@ Load dependencies (Fedora 35):
 ```
 sudo dnf update -y
 sudo dnf install libmicrohttpd libmicrohttpd-devel jansson-devel kernel-headers kernel-devel dkms
+sudo dnf install pcre2-devel device-mapper-devel
 sudo reboot
 ```
+
 
 Load dependencies (Ubuntu 20.04):
 ```
 sudo apt update -y
 sudo apt install libmicrohttpd-dev libjansson-dev kernel-package dkms
+sudo apt install libpcre2-dev libdevmapper-dev
 sudo reboot
 ```
 
