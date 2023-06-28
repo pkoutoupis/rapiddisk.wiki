@@ -148,7 +148,7 @@ To list all attached RapidDisk volumes:
 
 To list all volumes in JSON format:
 
-    $ sudo rapiddisk -l -j|sed '1,3d'| jq .
+    $ sudo rapiddisk -l -j|jq .
     {
       "volumes": [
         {
@@ -262,7 +262,7 @@ List all NVMe Target ports:
 
 List all NVMe Target ports in JSON format:
 
-    $ rapiddisk -N -j|sed '1,3d'|jq .
+    $ rapiddisk -N -j|jq .
     {
       "targets": [
         {
@@ -283,7 +283,7 @@ List all exported NVMe Target volumes:
 
 List all exported NVMe Target volumes in JSON:
 
-    $ sudo rapiddisk -n -j|sed '1,3d'|jq .
+    $ sudo rapiddisk -n -j|jq .
     {
       "targets": [
         {
