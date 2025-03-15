@@ -39,6 +39,10 @@ I wanted to extend a thank you to all those who have contributed to the RapidDis
 * Shub77
 * Matteo Tenca
 * betawaffle
+* q5sys (JT)
+* Andrea Righi
+* Andreas Beckmann
+* Paolo Pisati
 
 ## In The Media
 
